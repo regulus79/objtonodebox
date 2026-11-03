@@ -14,6 +14,8 @@ faces=[]
 with open(sys.argv[1],"r") as file:
     for i in file.readlines():
         line_split=i.split()
+        if len(line_split) == 0:
+            continue
         if line_split[0]=="v":
             points.append([float(line_split[i])*scalar for i in range(1,len(line_split))])
             # For some reason the x axis gets flipped. This should fix it.
